@@ -215,7 +215,11 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=no $USER@$HOST << 'EOF'
             set -e
-            docker pull topicos2025/entradasya-
-            docker rm -f entradasya-payments || true
-            docker run -d --name entradasya-payments --restart unless-stopped -p 3003:3003 topicos2025/entradasya-
+            if ! command -v docker >/dev/null 2>&1; then
+              curl -fsSL https://get.docker.com | sudo sh
+              sudo systemctl enable --now docker
+            fi
+            sudo docker pull topicos2025/entradasya-
+            sudo docker rm -f entradasya-payments || true
+            sudo docker run -d --name entradasya-payments --restart unless-stopped -p 3003:3003 topicos2025/entradasya-
           EOF
