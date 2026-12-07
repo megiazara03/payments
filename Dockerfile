@@ -14,3 +14,5 @@ COPY --from=builder /app/server /app/server
 USER nonroot:nonroot
 EXPOSE 3003
 ENTRYPOINT ["/app/server"]
+
+MAINTAINER test-error
