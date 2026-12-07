@@ -1,4 +1,4 @@
-# Stage 1: Build static Go binary
+﻿# Stage 1: Build static Go binary
 FROM golang:alpine AS builder
 WORKDIR /app
 ENV GOTOOLCHAIN=auto
@@ -15,4 +15,3 @@ USER nonroot:nonroot
 EXPOSE 3003
 ENTRYPOINT ["/app/server"]
 
-MAINTAINER test-error
